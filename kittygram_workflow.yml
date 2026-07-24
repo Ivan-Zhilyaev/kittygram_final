@@ -181,15 +181,19 @@ jobs:
     runs-on: ubuntu-latest
     needs: deploy
     steps:
-    - name: Send message
-      uses: appleboy/telegram-action@master
-      with:
-        to: ${{ secrets.TELEGRAM_TO }}
-        token: ${{ secrets.TELEGRAM_TOKEN }}
-        message: |
-          ✅ Деплой Kittygram успешно выполнен!
-          🏠 Домен: ${{ secrets.KITTYGRAM_DOMAIN }}
-          📦 Репозиторий: ${{ github.repository }}
-          🔑 Ветка: ${{ github.ref_name }}
-          📝 Коммит: ${{ github.sha }}
-          🕐 Время: $(date '+%Y-%m-%d %H:%M:%S')
+      - name: Get current time
+        id: time
+        run: echo "time=$(date '+%Y-%m-%d %H:%M:%S')" >> $GITHUB_OUTPUT
+
+      - name: Send message
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            ✅ Деплой Kittygram успешно выполнен!
+            🏠 Домен: ${{ secrets.KITTYGRAM_DOMAIN }}
+            📦 Репозиторий: ${{ github.repository }}
+            🔑 Ветка: ${{ github.ref_name }}
+            📝 Коммит: ${{ github.sha }}
+            🕐 Время: ${{ steps.time.outputs.time }}
